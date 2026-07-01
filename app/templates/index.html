@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DocuTrust</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Enterprise Corrective RAG</p>
+          <h1>DocuTrust</h1>
+        </div>
+        <div class="status">
+          <span id="mongoDot" class="dot"></span>
+          <span id="healthText">Checking service</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="pane intake">
+          <div class="pane-head">
+            <h2>Policy Packets</h2>
+            <span id="docCount">0 files</span>
+          </div>
+
+          <label id="dropzone" class="dropzone" for="pdfInput">
+            <input id="pdfInput" type="file" accept="application/pdf" />
+            <span class="upload-icon">PDF</span>
+            <strong>Drop or choose a packet</strong>
+            <small>Multi-page policies are split into structural chunks for retrieval.</small>
+          </label>
+
+          <div id="uploadState" class="notice">Waiting for a PDF.</div>
+          <div id="documentList" class="document-list"></div>
+        </aside>
+
+        <section class="pane trace">
+          <div class="pane-head">
+            <h2>Agent Evaluation</h2>
+            <span id="traceId">No trace</span>
+          </div>
+          <div id="timeline" class="timeline">
+            <div class="event idle">
+              <span></span>
+              <div>
+                <strong>Ready</strong>
+                <p>Upload a PDF and ask a question to watch the corrective pipeline.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pane answer">
+          <div class="pane-head">
+            <h2>Validated Answer</h2>
+            <span id="confidence">No answer</span>
+          </div>
+
+          <form id="questionForm" class="question-box">
+            <textarea
+              id="question"
+              name="question"
+              rows="5"
+              placeholder="Ask about leave rules, security controls, reimbursement limits, or policy exceptions..."
+            ></textarea>
+            <button type="submit">Ask DocuTrust</button>
+          </form>
+
+          <article id="answerText" class="answer-text">
+            Answers appear here only after retrieved chunks pass relevance validation.
+          </article>
+
+          <div class="citations">
+            <h3>Citations</h3>
+            <div id="citations"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
